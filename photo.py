@@ -7,7 +7,7 @@ import pytz
 import json
 
 
-EXIFTOOL_PATH = 'exiftool'
+EXIFTOOL_PATH = 'F:\\Dati\\Portable\\exiftool-13.54_64\\exiftool.exe'
 
 
 def get_timezone_offset(date_str, time_str):
@@ -105,7 +105,7 @@ def check_gps_and_print_dates(path_to_chek, file_path):
         os.path.abspath(os.path.join(path_to_chek, file_path))
     ]
     
-    result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
     data = json.loads(result.stdout)[0]
 
     missing_tags = []
@@ -124,7 +124,7 @@ def check_gps_and_print_dates(path_to_chek, file_path):
     return (data, missing_tags)
 
 
-path_to_chek = "C:\\Users\\david\\Dropbox\\WIP\\Rullino\\2012\\2012 08 08 - 12 - Vermiglio"
+path_to_chek = "C:\\Users\\david\\Dropbox\\WIP\\Rullino\\2011\\2011 08 11 - Cansiglio"
 
 i = 0
 err = 0
