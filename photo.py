@@ -124,7 +124,7 @@ def check_gps_and_print_dates(path_to_chek, file_path):
     return (data, missing_tags)
 
 
-path_to_chek = "C:\\Users\\david\\Dropbox\\WIP\\Rullino\\2011\\2011 08 11 - Cansiglio"
+path_to_chek = "P:\\WIP\\Rullino\\2026\\2026 11 25 - 28 - Tirana"
 
 i = 0
 err = 0
@@ -132,6 +132,9 @@ upd = 0
 no_change = 0
 list_err = []
 for filename in os.listdir(path_to_chek):
+    if not filename.lower().endswith('.jpg'):
+        continue
+
     i += 1
     print(f"--- {i} | {filename} ---")
 
